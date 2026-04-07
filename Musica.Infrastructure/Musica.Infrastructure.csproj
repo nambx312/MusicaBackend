@@ -9,7 +9,6 @@
   <ItemGroup>
     <Folder Include="Migrations\" />
     <Folder Include="Common\" />
-    <Folder Include="Repositories\" />
   </ItemGroup>
 
 	<ItemGroup>
@@ -19,6 +18,10 @@
 		</PackageReference>
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.13" />
 		<PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="8.0.3" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Musica.Application\Musica.Application.csproj" />
 	</ItemGroup>
 
 </Project>

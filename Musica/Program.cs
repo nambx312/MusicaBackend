@@ -2,9 +2,13 @@ using Microsoft.EntityFrameworkCore;
 using Musica.Application;
 using Musica.Application.Commands.User.Validators.User;
 using Musica.Application.Interfaces.Other;
+using Musica.Application.Interfaces.SongInterface;
+using Musica.Application.Interfaces.UserInterface;
 using Musica.Application.JwtTokens;
+using Musica.Application.Services;
 using Musica.Application.Settings;
 using Musica.Infrastructure.Persistence.Models;
+using Musica.Infrastructure.Repositories;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -23,11 +27,13 @@ builder.Services.AddDbContext<MusicaDbContext>(options =>
 #region Register Services
 builder.Services.AddMediatR(cfg =>
     cfg.RegisterServicesFromAssembly(typeof(ApplicationAssemblyMarker).Assembly));
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 builder.Services.AddScoped<UserValidator>();
 builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings"));
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
-
-
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<ISongRepository, SongRepository>();
 #endregion
 
 var app = builder.Build();

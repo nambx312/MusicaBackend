@@ -7,21 +7,21 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Common\" />
-    <Folder Include="Queries\" />
-    <Folder Include="Services\" />
+    <Folder Include="Commands\Song\Actions\" />
+    <Folder Include="Commands\Song\Validators\" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
     <PackageReference Include="Mapster" Version="7.4.0" />
     <PackageReference Include="MediatR" Version="14.1.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.9" />
     <PackageReference Include="Microsoft.Extensions.Options" Version="8.0.2" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.17.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Musica.Infrastructure\Musica.Infrastructure.csproj" />
+    <ProjectReference Include="..\Musica.Domain\Musica.Domain.csproj" />
   </ItemGroup>
 
 </Project>

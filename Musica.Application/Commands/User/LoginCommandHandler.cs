@@ -2,7 +2,7 @@
 using Musica.Application.Commands.User.Actions;
 using Musica.Application.Commands.User.Validators.User;
 using Musica.Application.Interfaces.Other;
-using Musica.Infrastructure.Persistence.Models;
+using Musica.Application.Interfaces.UserInterface;
 
 namespace Musica.Application.Commands.User
 {
@@ -10,22 +10,29 @@ namespace Musica.Application.Commands.User
     {
         private readonly IJwtTokenService _jwtTokenService;
         private readonly UserValidator _userValidator;
-        public LoginCommandHandler(IJwtTokenService jwtTokenService, UserValidator userValidator)
+        private readonly IUserRepository _repo;
+        public LoginCommandHandler(IJwtTokenService jwtTokenService, UserValidator userValidator, IUserRepository repo)
         {
             _jwtTokenService = jwtTokenService;
             _userValidator = userValidator;
+            _repo = repo;
         }
         public async Task<LoginResult> Handle(LoginCommand request, CancellationToken cancellationToken)
         {
-            var userDto = await _userValidator.ValidateAsync(request.Username, request.Password);
-            if (userDto == null)
-                throw new Exception("Invalid username or password");
-            var token = _jwtTokenService.GenerateToken(userDto.Id.ToString(), userDto.Username);
+            var user = await _repo.GetByUsernameAsync(request.Username);
+
+            if (user == null)
+                throw new Exception("User not found");
+
+            if (!BCrypt.Net.BCrypt.Verify(request.Password, user.Password))
+                throw new Exception("Wrong password");
+
+            var token = _jwtTokenService.GenerateToken(user.Id.ToString(), user.Username);
             return new LoginResult
             {
                 Token = token,
-                UserId = userDto.Id.ToString(),
-                Username = userDto.Username
+                UserId = user.Id.ToString(),
+                Username = user.Username
             };
         }
     }
