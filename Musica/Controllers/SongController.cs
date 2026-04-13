@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Musica.Application.Queries.Song;
 
@@ -13,10 +14,25 @@ namespace Musica.Controllers
         {
             _mediator = mediator;
         }
-        [HttpGet("getAllSongs")]
+        [HttpGet("get-all-songs")]
+        [Authorize]
         public async Task<IActionResult> GetAllSong()
         {
             var result = await _mediator.Send(new GetAllSongQuery());
+            return Ok(result);
+        }
+        [HttpGet("get-song-by-id/{id}")]
+        [Authorize]
+        public async Task<IActionResult> GetSongById(int id)
+        {
+            var result = await _mediator.Send(new GetSongByIdQuery { Id = id });
+            return Ok(result);
+        }
+        [HttpPost("get-song-by-search")]
+        [Authorize]
+        public async Task<IActionResult> GetSongBySearch([FromBody] GetSongSearchQuery query)
+        {
+            var result = await _mediator.Send(query);
             return Ok(result);
         }
     }

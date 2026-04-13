@@ -8,5 +8,7 @@ namespace Musica.Application.Interfaces.UserInterface
        Task<User> AddAsync(User user);
        Task<UserDto> GetByUsernameAsync(string username);
 
+       Task<List<UserSearchResultDto>> GetUserBySearch(string query, CancellationToken ct = default);
+
     }
 }

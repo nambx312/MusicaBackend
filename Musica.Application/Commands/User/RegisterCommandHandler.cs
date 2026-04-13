@@ -24,12 +24,11 @@ namespace Musica.Application.Commands.User
             }
             await _repo.AddAsync(new Musica.Domain.Entities.User(0, request.Username, request.Email, BCrypt.Net.BCrypt.HashPassword(request.Password), false));
 
-            return new ApiResponse<RegisterResult>
-            {
-                isSuccess = true,
-                Data = new RegisterResult(),
-                Message = "User registered successfully"
-            };
+            return new ApiResponse<RegisterResult>(
+                true,
+                "User registered successfully",
+                new RegisterResult()
+            );
         }
     }
 }
