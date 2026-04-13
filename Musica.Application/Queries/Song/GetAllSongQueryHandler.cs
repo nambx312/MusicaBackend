@@ -15,12 +15,11 @@ namespace Musica.Application.Queries.Song
         public async Task<ApiResponse<List<SongDto>>> Handle(GetAllSongQuery request, CancellationToken cancellationToken)
         {
             var songs = (await _repo.GetAllSongsAsync()).ToList();
-            return new ApiResponse<List<SongDto>>
-            { 
-                isSuccess = true,
-                Data = songs,
-                Message = "Songs retrieved successfully"
-            };
+            return new ApiResponse<List<SongDto>>(
+                true,
+                "Songs retrieved successfully",
+                songs
+            );
         }
     }
 }

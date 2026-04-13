@@ -65,6 +65,21 @@ namespace Musica.Infrastructure.Repositories
                 CreatedAt = dbUser.CreatedAt ?? DateTime.UtcNow
             };
         }
-        
+
+        public async Task<List<UserSearchResultDto>> GetUserBySearch(string query, CancellationToken ct = default)
+        {
+            var user = await _context.Users
+                .Where(u => u.Username.Contains(query))
+                .Select(u => new UserSearchResultDto
+                {
+                    Id = u.Id,
+                    Username = u.Username ?? string.Empty,
+                    ProfilePicture = u.ProfilePicture,
+                    IsVerified = u.IsVerified ?? false
+                })
+                .ToListAsync(ct);
+
+            return user;
+        }
     }
 }

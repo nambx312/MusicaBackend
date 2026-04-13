@@ -1,9 +1,10 @@
 ﻿namespace Musica.Application.Common
 {
-    public class ApiResponse<T>
-    {
-        public bool isSuccess { get; set; }
-        public string? Message { get; set; }
-        public T? Data { get; set; }
-    }
+    public record ApiResponse<T>(
+        bool isSuccess,
+        string? Message = null,
+        T? Data = default,
+        string[]? Errors = null,
+        object? Meta = null
+    );
 }

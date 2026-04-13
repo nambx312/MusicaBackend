@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace Musica.Infrastructure.Persistence.Models;
+﻿namespace Musica.Infrastructure.Persistence.Models;
 
 public partial class SongsDetail
 {
