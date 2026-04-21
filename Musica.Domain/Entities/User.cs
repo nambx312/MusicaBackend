@@ -16,7 +16,6 @@
 
         public string? Country { get; private set; }
         public string? Province { get; private set; }
-
         public DateTime? CreatedAt { get; private set; }
         public DateTime? UpdatedAt { get; private set; }
 
