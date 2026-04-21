@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
@@ -11,6 +12,7 @@ using Musica.Application.Interfaces.UserInterface;
 using Musica.Application.JwtTokens;
 using Musica.Application.Services;
 using Musica.Application.Settings;
+using Musica.Infrastructure.Cloudinary;
 using Musica.Infrastructure.Persistence.Models;
 using Musica.Infrastructure.Repositories;
 using Musica.Middleware;
@@ -57,12 +59,19 @@ builder.Services.AddDbContext<MusicaDbContext>(options =>
         new MySqlServerVersion(new Version(8, 0, 33)) // thay version MySQL
     )
 );
+//Scale limit
+builder.Services.Configure<FormOptions>(options =>
+{
+    options.MultipartBodyLengthLimit = 100 * 1024 * 1024; // 100MB
+});
+
 
 #region Register Services
 builder.Services.AddMediatR(cfg =>
     cfg.RegisterServicesFromAssembly(typeof(ApplicationAssemblyMarker).Assembly));
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+
 builder.Services.AddScoped<UserValidator>();
 builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings"));
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
@@ -119,8 +128,27 @@ builder.Services.AddAuthentication(options =>
             }
         };
     });
+#endregion
+#region Đăng ký CORS
+builder.Services.AddCors(options =>
+{
+    // policy dev allow all
+    options.AddPolicy("AllowAll", policy =>
+    {
+        policy.AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials()
+              .SetIsOriginAllowed(_ => true);
+    });
+});
+#endregion
+#region Đăng ký Services và Repositories
+// Đăng ký Cloudinary Service
+builder.Services.Configure<CloudinarySettings>(
+    builder.Configuration.GetSection("CloudinarySettings"));
+builder.Services.AddScoped<ICloudinaryService, CloudinaryService>();
 
-
+// Đăng ký Repository
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ISongRepository, SongRepository>();
 #endregion
@@ -138,7 +166,8 @@ app.UseHttpsRedirection();
 Console.WriteLine("JWT Secret = " + builder.Configuration["JwtSettings:SecretKey"]);
 
 // Custom Middleware for Exception Handling
-app.UseValidationExceptionHandler();
+
+//app.UseValidationExceptionHandler();
 
 // Routing & Authentication & Authorization
 app.UseRouting();
