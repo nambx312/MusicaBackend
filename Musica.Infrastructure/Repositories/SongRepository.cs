@@ -24,6 +24,7 @@ namespace Musica.Infrastructure.Repositories
                 Artwork = song.Artwork,
                 Path = song.Path,
                 IsPublic = song.Privacy,
+                UploaderId = int.Parse(_currentUser.UserId),
                 CreatedAt = DateTime.UtcNow,
                 SongsDetails = new List<SongsDetail>
                 {
@@ -55,7 +56,7 @@ namespace Musica.Infrastructure.Repositories
                 Artwork = newSong.Artwork ?? string.Empty,
                 Path = newSong.Path,
                 IsPublic = newSong.IsPublic ?? false,
-                CreatedAt = newSong.CreatedAt ?? DateTime.UtcNow,
+                CreatedAt = newSong.CreatedAt,
                 SongDetail = new SongDetailResponseDto
                 {
                     Bio = song.Bio,

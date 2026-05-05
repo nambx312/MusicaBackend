@@ -43,7 +43,7 @@ namespace Musica.Application.Dtos.SongDto
 
         public bool IsPublic { get; set; }
 
-        public DateTime CreatedAt { get; set; }
+        public DateTime? CreatedAt { get; set; }
 
         public SongDetailResponseDto SongDetail { get; set; } = new();
 
